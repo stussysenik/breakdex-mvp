@@ -1,0 +1,57 @@
+# Flow 3: Tab navigation & basic screens
+# Verifies all bottom nav tabs render their correct screens and
+# basic drill-down navigation works.
+#
+# Prerequisites: None (works with empty database)
+# Tags: smoke
+
+appId: com.breakdex.breakdex
+name: Navigation Flow
+tags:
+  - smoke
+
+---
+
+# Bring Breakdex to foreground explicitly. On this simulator, relying on the
+# implicit launch path leaves Maestro on SpringBoard.
+- launchApp
+
+# App should launch on Arsenal tab by default
+- assertVisible: "Arsenal"
+
+# -- Arsenal Tab --
+- assertVisible: "Search moves..."
+
+# -- Review Tab --
+- tapOn:
+    id: "drill-tab"
+- assertVisible: "Drill"
+- assertVisible: "Deck"
+
+# -- Stats Tab --
+- tapOn:
+    id: "progress-tab"
+- assertVisible: "Progress"
+
+# -- Settings Tab --
+- tapOn:
+    id: "settings-gear"
+- assertVisible: "Settings"
+
+# -- Back to Arsenal Tab --
+- tapOn:
+    id: "settings-back"
+- assertVisible: "Progress"
+- tapOn:
+    id: "moves-tab"
+- assertVisible: "Arsenal"
+
+# -- Verify segment toggle (Moves / Combos) --
+- tapOn: "Combos"
+- assertVisible: "Search combos..."
+- tapOn: "Moves"
+- assertVisible: "Search moves..."
+
+# -- Verify view mode toggle --
+- tapOn: "Gallery"
+- tapOn: "List"
